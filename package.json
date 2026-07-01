@@ -1,0 +1,73 @@
+{
+	"name": "@crazygl/hero-metrics-city",
+	"version": "0.1.1",
+	"description": "Floating Metrics City — Your KPIs become tall glowing 3D towers in a dark abstract city. The dashboard screenshot floats above the skyline like a control layer, with FogExp2 atmospheric perspective fading distant towers… A customizable CrazyGL animated hero section — WebGL, React, drop-in.",
+	"type": "module",
+	"main": "./dist/index.js",
+	"module": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"import": "./dist/index.js"
+		},
+		"./metadata.json": "./metadata.json",
+		"./style.css": "./style.css"
+	},
+	"files": [
+		"dist",
+		"metadata.json",
+		"style.css",
+		"LICENSE"
+	],
+	"dependencies": {
+		"@crazygl/core": "^0.1.1",
+		"three": "^0.184.0"
+	},
+	"peerDependencies": {
+		"react": ">=18",
+		"react-dom": ">=18"
+	},
+	"license": "Apache-2.0",
+	"author": "ybouane",
+	"homepage": "https://crazygl.com/hero/metrics-city",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/crazygl-com/hero-metrics-city.git"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"keywords": [
+		"three",
+		"3d",
+		"screenshot",
+		"dashboard",
+		"analytics",
+		"metrics",
+		"city",
+		"towers",
+		"instanced",
+		"fog",
+		"dark",
+		"architecture",
+		"finance",
+		"marketing",
+		"metrics-city",
+		"crazygl",
+		"hero",
+		"hero-section",
+		"webgl",
+		"react",
+		"animation",
+		"ui",
+		"landing-page",
+		"interactive",
+		"frontend",
+		"component",
+		"canvas"
+	],
+	"bugs": {
+		"url": "https://github.com/crazygl-com/hero-metrics-city/issues"
+	}
+}

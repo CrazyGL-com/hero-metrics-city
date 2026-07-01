@@ -1,0 +1,383 @@
+{
+  "name": "Floating Metrics City",
+  "slug": "metrics-city",
+  "version": 1,
+  "description": "Your KPIs become tall glowing 3D towers in a dark abstract city. The dashboard screenshot floats above the skyline like a control layer, with FogExp2 atmospheric perspective fading distant towers into deep blue-black.",
+  "dependencies": [
+    "three"
+  ],
+  "authorName": "@ybouane",
+  "authorUrl": "https://x.com/ybouane",
+  "tags": [
+    "three",
+    "3d",
+    "screenshot",
+    "dashboard",
+    "analytics",
+    "metrics",
+    "city",
+    "towers",
+    "instanced",
+    "fog",
+    "dark",
+    "architecture",
+    "finance",
+    "marketing"
+  ],
+  "category": "Premium",
+  "featured": false,
+  "poster": "/images/heroes/metrics-city.png",
+  "install": {
+    "package": "@crazygl/hero-metrics-city"
+  },
+  "config": {
+    "managedWidth": true,
+    "innerWidth": 1100,
+    "managedHeight": true,
+    "defaultHeight": 760,
+    "styleInheritance": "none",
+    "usesCanvas": true,
+    "usesWebGL": true,
+    "usesThree": true,
+    "pointerTracking": true,
+    "resizeTracking": true,
+    "interactive": true,
+    "supportsImages": true,
+    "supportsTransparency": true,
+    "supportsFontCustomization": true,
+    "interactivityModes": [
+      "pointer",
+      "none"
+    ],
+    "interactivity": "pointer"
+  },
+  "customizer": {
+    "sections": [
+      {
+        "label": "Content",
+        "fields": [
+          {
+            "id": "contentType",
+            "label": "Content Type",
+            "type": "select",
+            "default": "heading",
+            "options": [
+              {
+                "label": "Heading",
+                "value": "heading"
+              },
+              {
+                "label": "Two Columns",
+                "value": "two-columns"
+              },
+              {
+                "label": "Custom",
+                "value": "custom"
+              }
+            ]
+          },
+          {
+            "id": "heading",
+            "label": "Heading",
+            "type": "text",
+            "default": "Your KPIs, sky-high.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "subheading",
+            "label": "Subheading",
+            "type": "textarea",
+            "default": "A living city of metrics, rising in real time.",
+            "showWhen": {
+              "contentType": "heading"
+            }
+          },
+          {
+            "id": "column1",
+            "label": "Column 1",
+            "type": "node",
+            "default": "<h2>Data as architecture.</h2><p>Every metric becomes a tower. Heights breathe in real time as the numbers move.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "column2",
+            "label": "Column 2",
+            "type": "node",
+            "default": "<h2>One control layer.</h2><p>Your dashboard hovers above the skyline \u2014 the city below answers to it.</p>",
+            "showWhen": {
+              "contentType": "two-columns"
+            }
+          },
+          {
+            "id": "content",
+            "label": "Content",
+            "type": "node",
+            "default": "<h1>Your KPIs, sky-high.</h1>",
+            "showWhen": {
+              "contentType": "custom"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Screenshot",
+        "fields": [
+          {
+            "id": "screenshot",
+            "label": "Dashboard",
+            "type": "media",
+            "default": "https://crazygl.com/samples/screenshot-dashboard-dark-2.avif",
+            "description": "The floating dashboard above the city. Dark UI screenshots read best against the deep skyline."
+          },
+          {
+            "id": "screenshotX",
+            "label": "Dashboard X offset",
+            "type": "slider",
+            "default": 0,
+            "min": -2,
+            "max": 2,
+            "step": 0.05,
+            "unit": "world"
+          },
+          {
+            "id": "screenshotY",
+            "label": "Dashboard Y offset",
+            "type": "slider",
+            "default": 2,
+            "min": -3,
+            "max": 4,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Vertical offset above the city."
+          },
+          {
+            "id": "screenshotZ",
+            "label": "Dashboard Z offset",
+            "type": "slider",
+            "default": 2.2,
+            "min": -3,
+            "max": 3,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Push the dashboard closer to (-) or further from (+) the camera."
+          },
+          {
+            "id": "screenshotScale",
+            "label": "Dashboard scale",
+            "type": "slider",
+            "default": 1.6,
+            "min": 0.5,
+            "max": 2.2,
+            "step": 0.05
+          },
+          {
+            "id": "screenshotTilt",
+            "label": "Dashboard tilt",
+            "type": "slider",
+            "default": -44,
+            "min": -45,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0"
+          },
+          {
+            "id": "screenEmissive",
+            "label": "Dashboard brightness",
+            "type": "slider",
+            "default": 0.8,
+            "min": 0,
+            "max": 1.2,
+            "step": 0.05
+          }
+        ]
+      },
+      {
+        "label": "City",
+        "fields": [
+          {
+            "id": "towerCount",
+            "label": "Tower count",
+            "type": "slider",
+            "default": 220,
+            "min": 64,
+            "max": 400,
+            "step": 4,
+            "description": "Total tower count (laid out on a square grid)."
+          },
+          {
+            "id": "towerSpacing",
+            "label": "Tower spacing",
+            "type": "slider",
+            "default": 0.96,
+            "min": 0.4,
+            "max": 1.0,
+            "step": 0.02,
+            "unit": "world"
+          },
+          {
+            "id": "towerWidth",
+            "label": "Tower width",
+            "type": "slider",
+            "default": 0.3,
+            "min": 0.05,
+            "max": 0.5,
+            "step": 0.005,
+            "unit": "world"
+          },
+          {
+            "id": "heightVariation",
+            "label": "Height variation",
+            "type": "slider",
+            "default": 2.5,
+            "min": 0,
+            "max": 4,
+            "step": 0.05
+          },
+          {
+            "id": "centerBoost",
+            "label": "Center boost",
+            "type": "slider",
+            "default": 0,
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "description": "How much taller central towers are than edge towers."
+          },
+          {
+            "id": "animSpeed",
+            "label": "Animation speed",
+            "type": "slider",
+            "default": 0.14,
+            "min": 0,
+            "max": 1.5,
+            "step": 0.02,
+            "description": "Speed of the height-oscillation animation."
+          },
+          {
+            "id": "animAmplitude",
+            "label": "Animation amplitude",
+            "type": "slider",
+            "default": 0.395,
+            "min": 0,
+            "max": 0.4,
+            "step": 0.005,
+            "description": "How much each tower's height oscillates."
+          },
+          {
+            "id": "lowColor",
+            "label": "Low color",
+            "type": "color",
+            "default": "#3A4D7A",
+            "description": "Color of the shortest towers."
+          },
+          {
+            "id": "highColor",
+            "label": "High color",
+            "type": "color",
+            "default": "#FFB45A",
+            "description": "Color of the tallest towers."
+          },
+          {
+            "id": "topGlow",
+            "label": "Top glow",
+            "type": "slider",
+            "default": 1.5,
+            "min": 0,
+            "max": 3,
+            "step": 0.05,
+            "description": "Brightness of the top-cap emissive."
+          }
+        ]
+      },
+      {
+        "label": "Atmosphere",
+        "fields": [
+          {
+            "id": "fogDensity",
+            "label": "Fog density",
+            "type": "slider",
+            "default": 0.14,
+            "min": 0,
+            "max": 0.25,
+            "step": 0.005,
+            "description": "Distance fog density (atmospheric perspective)."
+          },
+          {
+            "id": "fogColor",
+            "label": "Fog color",
+            "type": "color",
+            "default": "#06091a"
+          },
+          {
+            "id": "groundColor",
+            "label": "Ground color",
+            "type": "color",
+            "default": "#04050b"
+          },
+          {
+            "id": "bgColor",
+            "label": "Background color",
+            "type": "color",
+            "default": "#03050c"
+          },
+          {
+            "id": "transparentBackground",
+            "label": "Transparent background",
+            "type": "toggle",
+            "default": false
+          }
+        ]
+      },
+      {
+        "label": "Camera",
+        "fields": [
+          {
+            "id": "cameraPitch",
+            "label": "Camera pitch",
+            "type": "slider",
+            "default": 35,
+            "min": 10,
+            "max": 45,
+            "step": 0.5,
+            "unit": "\u00b0",
+            "description": "Downward look angle."
+          },
+          {
+            "id": "cameraDistance",
+            "label": "Camera distance",
+            "type": "slider",
+            "default": 10.3,
+            "min": 4,
+            "max": 14,
+            "step": 0.1,
+            "unit": "world"
+          },
+          {
+            "id": "cameraHeight",
+            "label": "Camera height",
+            "type": "slider",
+            "default": 3.45,
+            "min": 0,
+            "max": 8,
+            "step": 0.05,
+            "unit": "world",
+            "description": "Vertical position of the camera above the city."
+          },
+          {
+            "id": "parallaxStrength",
+            "label": "Pointer parallax",
+            "type": "slider",
+            "default": 0.5,
+            "min": 0,
+            "max": 1,
+            "step": 0.02
+          }
+        ]
+      }
+    ]
+  }
+}
